@@ -40,5 +40,9 @@ class dataStar {
     quadraticVertex(middleX+depth, middleY-depth, middleX, middleY-sizeY);
 
     endShape(CLOSE);
+    
+    if (middleX == sequencerPosX){
+      synth.input(middleY);
+    }
   }
 }

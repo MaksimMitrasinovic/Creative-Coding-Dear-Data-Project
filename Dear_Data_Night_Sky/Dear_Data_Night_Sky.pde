@@ -23,7 +23,7 @@ float[][] sleepDataProcessed;
 float smallestTime = 99;
 float largestTime=0;
 
-int sequencerPosX = 1;
+float sequencerPosX = 1;
 
 stellarLine line1;
 stellarLine line2;
@@ -32,11 +32,16 @@ shootingStar shootingS1;
 
 dataStar[] dataStars;
 
+
+DataSonifier synth;//TEST
+
 void setup() {
   size(1491, 700);
   background( 82, 85, 144);
   frameRate(35);
   textAlign(CENTER, CENTER);
+
+  synth = new DataSonifier(this);//TEST
 
   xScaleWidth = width/7;
   yScaleWidth = height/5;
@@ -94,6 +99,7 @@ void setup() {
 
 
 void draw() {
+  synth.update();//test
   println(int(frameRate));
 
   refresh();
@@ -282,7 +288,7 @@ void brightStars() {
 
 void sequencer() {
   if (sequencerPosX <= width) {
-    sequencerPosX += 1;
+    sequencerPosX += 0.5;
   } else {
     sequencerPosX = 0;
   }
