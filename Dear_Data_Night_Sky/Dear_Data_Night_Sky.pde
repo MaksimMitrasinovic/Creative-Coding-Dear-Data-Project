@@ -90,10 +90,10 @@ void setup() {
     int day = i % 7;
     float starHeight = (sleepDataProcessed[i][0] - startHour + 24) % 24;
     starHeight = height - (starHeight*yScaleWidth);
-    dataStars[i*2] = new dataStar(day, starHeight, 20, 25, 5, 255, 255, 125, 20, 255, 1);
+    dataStars[i*2] = new dataStar(day, starHeight, 15, 18, 3, 255, 255, 125, 20, 255, 1);
     starHeight = timeProcessing(str(sleepDataProcessed[i][1]), startHour);
     starHeight = height - (starHeight*yScaleWidth);
-    dataStars[(i*2)+1] = new dataStar(day, starHeight, 20, 25, 5, 255, 255, 0, 20, 255, 1);
+    dataStars[(i*2)+1] = new dataStar(day, starHeight, 15, 18, 3, 255, 255, 0, 20, 255, 1);
   }
 }
 
@@ -288,7 +288,7 @@ void brightStars() {
 
 void sequencer() {
   if (sequencerPosX <= width) {
-    sequencerPosX += 0.5;
+    sequencerPosX += 0.25;
   } else {
     sequencerPosX = 0;
   }
