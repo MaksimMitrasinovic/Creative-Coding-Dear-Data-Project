@@ -42,7 +42,6 @@ class dataStar {
     endShape(CLOSE);
     
     if (middleX == sequencerPosX){
-      synth.input(middleY);
     }
   }
 }

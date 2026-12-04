@@ -33,7 +33,7 @@ shootingStar shootingS1;
 dataStar[] dataStars;
 
 
-DataSonifier synth;//TEST
+
 
 void setup() {
   size(1491, 700);
@@ -41,7 +41,7 @@ void setup() {
   frameRate(35);
   textAlign(CENTER, CENTER);
 
-  synth = new DataSonifier(this);//TEST
+
 
   xScaleWidth = width/7;
   yScaleWidth = height/5;
@@ -99,7 +99,6 @@ void setup() {
 
 
 void draw() {
-  synth.update();//test
   println(int(frameRate));
 
   refresh();
