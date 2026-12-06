@@ -68,8 +68,8 @@ class dataStar {
     return middleY;
   }
   public void incSize() {
-    sizeX += 3*sizeLvl;
-    sizeY += 3*sizeLvl;
+    sizeX += 5*sizeLvl;
+    sizeY += 5*sizeLvl;
     stroWei += 1*sizeLvl;
     opacity += 10*sizeLvl;
     sizeLvl += 1;
