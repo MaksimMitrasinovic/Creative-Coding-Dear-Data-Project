@@ -21,9 +21,7 @@ String[] sleepDataRaw;
 float[][] sleepDataProcessed;
 
 float smallestTime = 99;
-float largestTime=0;
-
-float sequencerPosX = 1;
+float largestTime = 0;
 
 stellarLine line1;
 stellarLine line2;
@@ -33,17 +31,13 @@ shootingStar shootingS1;
 dataStar[] dataStars;
 
 
-
-
 void setup() {
   size(1491, 700);
-  background( 82, 85, 144);
-  frameRate(35);
+  background(82, 85, 144);
+  frameRate(32);
   textAlign(CENTER, CENTER);
 
-
-
-  xScaleWidth = width/7;
+  xScaleWidth = width/7;//Sets up divisions for the scales
   yScaleWidth = height/5;
 
   line1 = new stellarLine(50, 30, 100);
@@ -56,6 +50,7 @@ void setup() {
 
   for (int i = 0; i < sleepDataRaw.length; i ++) {
     String[] tokenA = split(sleepDataRaw[i], ",");
+    //Checks each time token to set the final upper and lower bounds for the Y-Axis
     float tokenAProc = timeProcessing(tokenA[0], 12);
     if (tokenAProc < smallestTime) {
       smallestTime = tokenAProc;
@@ -71,25 +66,26 @@ void setup() {
       largestTime = tokenAProc;
     }
 
-    sleepDataProcessed[i][0] =  parseFloat(tokenA[0]);
+    sleepDataProcessed[i][0] =  parseFloat(tokenA[0]);//saves into the final list to be used to assemble the data stars
     sleepDataProcessed[i][1] = parseFloat(tokenA[1]);
   }
-  int minBound = (int)smallestTime + 12;
+
+  int minBound = (int)smallestTime + 12;//Processes the Y-Axis
   int maxBound = (int)largestTime + 12;
   startHour = minBound;
 
-  scaleNumbers = new float[maxBound-minBound+1];
+  scaleNumbers = new float[maxBound-minBound+1];//Sets the Y-Axis
   yScaleWidth = height/(1+maxBound-minBound);
 
   for (int i = maxBound-minBound; i >= 0; i--) {
-    scaleNumbers[i] = (i+minBound)%24;
+    scaleNumbers[i] = (i+minBound)%24;//Displays the numbers
   }
 
-  dataStars = new dataStar[sleepDataProcessed.length*2];
+  dataStars = new dataStar[sleepDataProcessed.length*2];//Initializes the object list with the amount of data from the user file
   for (int i = 0; i < sleepDataProcessed.length; i++) {
-    int day = i % 7;
+    int day = i % 7;//Calculates which day the data fits on, assumes you start on Monday
     float starHeight = (sleepDataProcessed[i][0] - startHour + 24) % 24;
-    starHeight = height - (starHeight*yScaleWidth);
+    starHeight = height - (starHeight*yScaleWidth);//Ensures the Y position is in sync with the variable scale
     dataStars[i*2] = new dataStar(day, starHeight, 15, 18, 3, 255, 255, 125, 20, 255, 1, dataStars);
     starHeight = timeProcessing(str(sleepDataProcessed[i][1]), startHour);
     starHeight = height - (starHeight*yScaleWidth);
@@ -101,23 +97,22 @@ void setup() {
 void draw() {
   println(int(frameRate));
 
-  refresh();
+  refresh();//Controls the active background
   smallStars();
   bigStars();
   brightStars();
-  sequencer();
 
-  fill( 82, 85, 144, 7);
+  fill( 82, 85, 144, 7);//Constant fade out
   rect(0, 0, width, height);
 
   helpButton();
   resetButton();
-  line1.display();
+  line1.display();//Triggers the advanced background elements
   line2.display();
   shootingS1.display();
 
   for (int i=0; i<dataStars.length; i++) {
-    dataStars[i].display();
+    dataStars[i].display();//Displayes each data star
   }
 }
 
@@ -125,20 +120,20 @@ void draw() {
 void refresh() {
   timePassed = millis();
   if (timePassed - startTime >= timeToReset) {
-    lineSeed = (int)random(0, 100000);
+    lineSeed = (int)random(0, 100000);//Switches all the random values
     startTime = millis();
 
-    line1 = new stellarLine(50, 30, 100);
+    line1 = new stellarLine(50, 30, 100);//Makes new lines as the old ones slowly fade out
     line2 = new stellarLine(50, 30, 100);
 
     if (shootingS1.posY > width) {
-      shootingS1 = new shootingStar();
+      shootingS1 = new shootingStar();//Spwans new star if the old one is off screen
     }
   }
 }
 
 
-void helpButton() {
+void helpButton() {//Set up for the show scale button
   int posX = 20;
   int posY = 20;
   int size = 25;
@@ -160,7 +155,7 @@ void helpButton() {
 }
 
 
-void resetButton() {
+void resetButton() {//Setup for the clear background button
   int posX = width - 20;
   int posY = height - 20;
   int size = 25;
@@ -172,26 +167,27 @@ void resetButton() {
   text("X", posX, posY);
   buttonCheck(posX, posY, size, "reset");
 }
-
+//Buttons could be objects but works fine as theres not many
 
 void scales() {
   noStroke();
-  for (int i = 1; i <= scaleNumbers.length; i ++) {
+  for (int i = 1; i <= scaleNumbers.length; i ++) {//Displays the lines and lables for the Y-Axis
     if (i <  scaleNumbers.length) {
       fill( 110, 85, 170, 150);
       rect(0, i*yScaleWidth, width, scaleLineWidth);
     }
-  }
-  for (int i = 1; i <= scaleNumbers.length; i ++) {
+
     textSize(17);
     fill(255, 80);
     text(String.format("%05.2f", scaleNumbers[scaleNumbers.length-(i)]), 30, (i*yScaleWidth)-10);
   }
-  for (int i = 1; i <= 7; i ++) {
+
+  for (int i = 1; i <= 7; i ++) {//Displays the lines and lables for the X-Axis
     if (i < 7) {
       fill( 130, 85, 170, 140);
       rect(i*xScaleWidth, 0, scaleLineWidth, height);
     }
+
     textSize(30);
     fill(255, 80);
     text(days[i-1], (i*xScaleWidth)-30, 30);
@@ -199,7 +195,7 @@ void scales() {
 }
 
 
-void scalesHide() {
+void scalesHide() {//Goes over the scales with the background colour to hide them immediatly
   noStroke();
   for (int i = 1; i <= 7; i ++) {
     if (i < 7) {
@@ -222,19 +218,17 @@ void scalesHide() {
     rect( 30, (i*yScaleWidth)-10, 50, 20);
     rectMode(CORNER);
   }
-  fill(82, 85, 144);
-  rect(sequencerPosX-10, 0, 11, height);
 }
 
 
 void buttonCheck(int xCoord, int yCoord, int maxDist, String func) {
   if (mousePressed && mouseReady == true) {
-    if (dist(mouseX, mouseY, xCoord, yCoord) <= maxDist) {
-      if (func == "help") {
+    if (dist(mouseX, mouseY, xCoord, yCoord) <= maxDist) {//Checks if the cursor is over the button, each one passes its own Co-ordinates
+      if (func == "help") {//Checks which function should be exacuted
         showScale = !showScale;
         mouseReady = false;
       } else if (func == "reset") {
-        fill( 82, 85, 144);
+        fill( 82, 85, 144);//Sets the background to a solid colour for one frame effectively clearing it
         rect(0, 0, width, height);
         mouseReady = false;
       }
@@ -243,19 +237,19 @@ void buttonCheck(int xCoord, int yCoord, int maxDist, String func) {
 }
 
 
-void mouseReleased() {
+void mouseReleased() {//Ensures that holding the buttons doesnt repeatedly press them
   mouseReady = true;
 }
 
 
 void smallStars() {
-  randomSeed(lineSeed);
+  randomSeed(lineSeed);//Ensures that positions are only randomised when the BG refreshes
   int amount = 9000;
   noStroke();
 
   for (int i = 1; i <= amount; i++) {
-    fill( 255, 255, 255, (int)random(10, 20));
-    rect((int)random(0, width), (int)random(0, height), 1, 1);
+    fill( 255, 255, 255, (int)random(10, 20));//Adds variation to opacity
+    rect((int)random(0, width), (int)random(0, height), 1, 1);//Can be displayed anywhere on the screen
   }
 }
 
@@ -268,7 +262,7 @@ void bigStars() {
 
   for (int i = 1; i <= amount; i++) {
     fill( 255, 255, 255, (int)random(10, 20));
-    rect((int)random(0, width), (int)random(0, height), (int)random(2, 4), (int)random(2, 4));
+    rect((int)random(0, width), (int)random(0, height), (int)random(2, 4), (int)random(2, 4));//Same as the small star but also randomises size
   }
 }
 
@@ -280,26 +274,11 @@ void brightStars() {
   noStroke();
 
   for (int i = 1; i <= amount; i++) {
-    rect((int)random(0, width), (int)random(0, height), (int)random(4, 5), (int)random(4, 5));
+    rect((int)random(0, width), (int)random(0, height), (int)random(4, 5), (int)random(4, 5));//Same but bigger
   }
 }
 
 
-void sequencer() {
-  if (sequencerPosX <= width) {
-    sequencerPosX += 0.25;
-  } else {
-    sequencerPosX = 0;
-  }
-  if (showScale == true) {
-    fill(255, 100);
-    rect(sequencerPosX, 0, 1, height);
-    fill(82, 85, 144, 240);
-    rect(sequencerPosX-5, 0, 1, height);
-  }
-}
-
-
-float timeProcessing(String inpTime, int beginTime) {
+float timeProcessing(String inpTime, int beginTime) {//Cleans up the setup function as it uses this calculation often
   return (parseFloat(inpTime) - beginTime + 24) % 24;
 }

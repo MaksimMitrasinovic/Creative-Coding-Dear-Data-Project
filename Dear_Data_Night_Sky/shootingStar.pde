@@ -22,20 +22,19 @@ class shootingStar {
     oldX = posX;
     oldY = posY;
   }
-  void display() {
+  void display() {//Run a simple projectile sim
     noStroke();
     strokeWeight(5);
     stroke(255, opacity);
-    line(oldX, oldY, posX, posY);
+    line(oldX, oldY, posX, posY);//Using line to make sure theres a complete trail and no stutter
     oldX = posX;
     oldY = posY;
     velocityX += accelerationX;
     posX += velocityX;
     velocityY += accelerationY;
     posY += velocityY;
-    if (millis() - startTime > 10000) {
+    if (millis() - startTime > 10000) {//Manualy set distance to off the screen if taking too long, prevents stars not spawning
       posY = width + 100;
-      //print("manual reset");
     }
   }
 }
